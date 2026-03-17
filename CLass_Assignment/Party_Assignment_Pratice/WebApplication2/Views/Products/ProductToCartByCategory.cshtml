@@ -1,0 +1,52 @@
+﻿<!-- jQuery -->
+@{
+    ViewData["Title"] = "Add Product to Cart by Category";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="form-group">
+    <div class="row">
+        <!-- Categories Dropdown -->
+        <div class="col-md-6">
+            <label for="categories">Category</label>
+            <select id="categories" class="form-select" asp-items="ViewBag.Categories">
+                <option value="">Select Category</option>
+            </select>
+        </div>
+
+        <!-- Products Dropdown -->
+        <div class="col-md-6">
+            <label for="products">Products</label>
+            <select id="products" class="form-select">
+                <option value="">Select Product</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var url = '@Url.Action("fetchProducts", "Products")'; // Controller action for AJAX
+            var productsDropdown = $("#products");
+
+            $("#categories").change(function () {
+                var categoryId = $(this).val();
+
+                // Clear products dropdown
+                productsDropdown.empty();
+                productsDropdown.append($('<option></option>').text("Select Product").val(""));
+
+                if (categoryId) {
+                    $.getJSON(url, { cid: categoryId }, function (response) {
+                        $.each(response, function (index, item) {
+                            productsDropdown.append($('<option></option>').text(item.text).val(item.id));
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+}

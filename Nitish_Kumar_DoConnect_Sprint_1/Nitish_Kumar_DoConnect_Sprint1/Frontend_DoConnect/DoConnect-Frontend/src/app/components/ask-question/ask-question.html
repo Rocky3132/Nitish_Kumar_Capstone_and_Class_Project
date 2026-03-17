@@ -1,0 +1,63 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      
+      <div class="mb-3">
+        <a routerLink="/home" class="text-decoration-none text-secondary fw-bold">
+          <i class="bi bi-arrow-left"></i> Back to Home
+        </a>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white py-3">
+          <h4 class="mb-0">Ask a Question</h4>
+        </div>
+        
+        <div class="card-body p-4">
+          
+          <div *ngIf="successMessage" class="alert alert-success border-0 border-start border-success border-4 shadow-sm mb-4 d-flex justify-content-between align-items-center">
+            <div>
+              <i class="bi bi-check-circle-fill me-2"></i>
+              {{ successMessage }}
+            </div>
+            <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Question Title</label>
+            <input type="text" class="form-control" [(ngModel)]="title" 
+                   placeholder="Enter a descriptive title...">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Full Description</label>
+            <textarea class="form-control" rows="6" [(ngModel)]="text" 
+                      placeholder="Describe your problem in detail..."></textarea>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-bold text-muted small">Upload Image (Optional)</label>
+            <input type="file" class="form-control" (change)="onFileSelected($event)">
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-primary px-5 fw-bold" 
+                    [disabled]="!title || !text || isSubmitting"
+                    (click)="submitQuestion()">
+              
+              <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+              
+              Post Question
+            </button>
+            
+            <button class="btn btn-light border" routerLink="/home">
+              Go to Home Page
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

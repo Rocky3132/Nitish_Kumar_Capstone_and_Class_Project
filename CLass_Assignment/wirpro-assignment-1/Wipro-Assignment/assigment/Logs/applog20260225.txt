@@ -1,0 +1,39 @@
+2026-02-25 22:17:00.519 +05:30 [INF] User profile is available. Using 'C:\Users\KIIT\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-02-25 22:17:00.986 +05:30 [INF] Now listening on: https://localhost:7205
+2026-02-25 22:17:00.987 +05:30 [INF] Now listening on: http://localhost:5133
+2026-02-25 22:17:01.021 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-02-25 22:17:01.022 +05:30 [INF] Hosting environment: Development
+2026-02-25 22:17:01.022 +05:30 [INF] Content root path: C:\Users\KIIT\source\CarRepo\CarRentalApp\assigment
+2026-02-25 22:17:02.133 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7205/ - null null
+2026-02-25 22:17:02.378 +05:30 [INF] Executing endpoint 'assigment.Controllers.HomeController.Index (assigment)'
+2026-02-25 22:17:02.421 +05:30 [INF] Route matched with {action = "Index", controller = "Home", page = "", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller assigment.Controllers.HomeController (assigment).
+2026-02-25 22:17:02.436 +05:30 [INF] Executing ViewResult, running view Index.
+2026-02-25 22:17:02.795 +05:30 [INF] Executed ViewResult - view Index executed in 364.7551ms.
+2026-02-25 22:17:02.796 +05:30 [INF] Executed action assigment.Controllers.HomeController.Index (assigment) in 374.1149ms
+2026-02-25 22:17:02.797 +05:30 [INF] Executed endpoint 'assigment.Controllers.HomeController.Index (assigment)'
+2026-02-25 22:17:02.807 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7205/ - 200 null text/html; charset=utf-8 681.4817ms
+2026-02-25 22:17:02.813 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7205/lib/bootstrap/dist/css/bootstrap.min.css - null null
+2026-02-25 22:17:02.815 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7205/assigment.styles.css?v=v8-ASeuJ5B-6RPefyeTtmiCRAqvz6MCAMZJxrVmv-qo - null null
+2026-02-25 22:17:02.815 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7205/css/site.css?v=pAGv4ietcJNk_EwsQZ5BN9-K4MuNYS2a9wl4Jw-q9D0 - null null
+2026-02-25 22:17:02.816 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7205/lib/jquery/dist/jquery.min.js - null null
+2026-02-25 22:17:02.817 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7205/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-02-25 22:17:02.817 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7205/js/site.js?v=hRQyftXiu1lLX2P9Ly9xa4gHJgLeR1uGN5qegUobtGo - null null
+2026-02-25 22:17:02.818 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7205/_framework/aspnetcore-browser-refresh.js - null null
+2026-02-25 22:17:02.862 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7205/_framework/aspnetcore-browser-refresh.js - 200 16503 application/javascript; charset=utf-8 43.7082ms
+2026-02-25 22:17:02.906 +05:30 [INF] Sending file. Request path: '/lib/jquery/dist/jquery.min.js'. Physical path: 'C:\Users\KIIT\source\CarRepo\CarRentalApp\assigment\wwwroot\lib\jquery\dist\jquery.min.js'
+2026-02-25 22:17:02.906 +05:30 [INF] Sending file. Request path: '/lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: 'C:\Users\KIIT\source\CarRepo\CarRentalApp\assigment\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js'
+2026-02-25 22:17:02.906 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'C:\Users\KIIT\source\CarRepo\CarRentalApp\assigment\wwwroot\css\site.css'
+2026-02-25 22:17:02.906 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'C:\Users\KIIT\source\CarRepo\CarRentalApp\assigment\wwwroot\js\site.js'
+2026-02-25 22:17:02.906 +05:30 [INF] Sending file. Request path: '/assigment.styles.css'. Physical path: 'C:\Users\KIIT\source\CarRepo\CarRentalApp\assigment\obj\Debug\net8.0\scopedcss\bundle\assigment.styles.css'
+2026-02-25 22:17:02.907 +05:30 [INF] Sending file. Request path: '/lib/bootstrap/dist/css/bootstrap.min.css'. Physical path: 'C:\Users\KIIT\source\CarRepo\CarRentalApp\assigment\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css'
+2026-02-25 22:17:02.908 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7205/lib/bootstrap/dist/css/bootstrap.min.css - 200 162720 text/css 95.3126ms
+2026-02-25 22:17:02.908 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7205/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 78468 text/javascript 90.6451ms
+2026-02-25 22:17:02.908 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7205/assigment.styles.css?v=v8-ASeuJ5B-6RPefyeTtmiCRAqvz6MCAMZJxrVmv-qo - 200 1109 text/css 92.4388ms
+2026-02-25 22:17:02.908 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7205/css/site.css?v=pAGv4ietcJNk_EwsQZ5BN9-K4MuNYS2a9wl4Jw-q9D0 - 200 362 text/css 92.438ms
+2026-02-25 22:17:02.908 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7205/js/site.js?v=hRQyftXiu1lLX2P9Ly9xa4gHJgLeR1uGN5qegUobtGo - 200 231 text/javascript 90.9539ms
+2026-02-25 22:17:02.908 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7205/lib/jquery/dist/jquery.min.js - 200 89501 text/javascript 92.2173ms
+2026-02-25 22:17:02.914 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7205/_vs/browserLink - null null
+2026-02-25 22:17:03.039 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7205/_vs/browserLink - 200 null text/javascript; charset=UTF-8 126.073ms
+2026-02-25 22:17:03.058 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7205/favicon.ico - null null
+2026-02-25 22:17:03.064 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'C:\Users\KIIT\source\CarRepo\CarRentalApp\assigment\wwwroot\favicon.ico'
+2026-02-25 22:17:03.064 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7205/favicon.ico - 200 5430 image/x-icon 7.0282ms

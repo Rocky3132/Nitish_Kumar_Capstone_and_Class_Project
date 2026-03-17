@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Signup";
+}
+
+<h2>Select Party</h2>
+
+<select id="partyDropdown"
+        asp-items="ViewBag.PartyList"
+        class="form-control">
+    <option value="">-- Select Party --</option>
+</select>
+
+<br />
+
+<div id="signupDiv" style="display:none;">
+    <button class="btn btn-primary">Signup</button>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+
+            $("#partyDropdown").on("change", function () {
+
+                var partyId = $(this).val();
+
+                if (partyId) {
+
+                    $.ajax({
+                        url: '@Url.Action("AllowSignUp", "Parties")',
+                        type: 'GET',
+                        data: { partyId: partyId },
+
+                        success: function (response) {
+
+                            console.log(response);
+
+                            if (response.success) {
+
+                                // Show button ONLY if Internal = true
+                                $("#signupDiv").toggle(response.isInternal);
+
+                            } else {
+                                $("#signupDiv").hide();
+                            }
+                        },
+
+                        error: function (xhr) {
+                            console.log("Error:", xhr);
+                        }
+                    });
+
+                } else {
+                    $("#signupDiv").hide();
+                }
+
+            });
+
+        });
+    </script>
+}

@@ -1,0 +1,67 @@
+<div class="container mt-4">
+  <div class="row mb-4">
+    <div class="col-md-9">
+      <div class="input-group shadow-sm">
+        <input type="text" class="form-control" placeholder="Search questions..." 
+               [(ngModel)]="searchQuery" (input)="onSearch()">
+        <button class="btn btn-primary" (click)="loadQuestions()">
+            Refresh List
+        </button>
+      </div>
+    </div>
+    <div class="col-md-3 text-end">
+       <button class="btn btn-success w-100" *ngIf="auth.isLoggedIn()" routerLink="/ask-question">Ask Question</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="text-center py-5" *ngIf="isLoading">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2 text-muted">Loading...</p>
+  </div>
+
+  <div class="row" *ngIf="!isLoading">
+    
+    <div class="col-12 mb-3" *ngFor="let ques of filteredQuestions">
+      <div class="card shadow-sm border-0 border-start border-primary border-4" 
+           (click)="viewDetails(ques.QuestionId)" 
+           style="cursor: pointer;">
+        <div class="card-body">
+          
+          <h5 class="text-primary fw-bold">{{ ques.QuestionTitle }}</h5>
+          <p class="text-muted mb-2">{{ ques.QuestionText | slice:0:150 }}...</p>
+
+          <div class="mb-3" *ngIf="ques.Images && ques.Images.length > 0">
+            <button class="btn btn-sm btn-outline-secondary py-0" 
+                    (click)="ques.showPreview = !ques.showPreview; $event.stopPropagation()"
+                    style="font-size: 0.8rem;">
+              {{ ques.showPreview ? 'Hide Attachment' : '📷 View Attachment' }}
+            </button>
+
+            <div class="mt-2 text-start animate-fade-in" *ngIf="ques.showPreview">
+              <img [src]="'https://localhost:7019' + ques.Images[0].ImagePath" 
+                   class="rounded border shadow-sm img-thumbnail" 
+                   style="max-height: 250px; max-width: 100%; object-fit: contain;"
+                   alt="Question Attachment"
+                   (click)="$event.stopPropagation()">
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <small class="text-secondary">
+              Asked by: <b>{{ ques.User?.Username || 'User' + ques.UserId }}</b>
+            </small>
+            <span class="badge bg-light text-primary border px-3">View Details & Answers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center py-5 bg-light rounded border shadow-sm" *ngIf="filteredQuestions.length === 0">
+      <h4 class="text-muted">No questions visible right now.</h4>
+      <button class="btn btn-outline-primary mt-2" (click)="loadQuestions()"> Load</button>
+    </div>
+
+  </div>
+</div>

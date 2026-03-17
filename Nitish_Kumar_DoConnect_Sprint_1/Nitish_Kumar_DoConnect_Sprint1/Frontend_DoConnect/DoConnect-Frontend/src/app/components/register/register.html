@@ -1,0 +1,62 @@
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="card p-4 shadow-sm border-0" style="width: 100%; max-width: 400px;">
+    
+    <div *ngIf="successMessage" class="alert alert-success d-flex align-items-center mb-3 animate-fade-in" role="alert">
+      <i class="bi bi-check-circle-fill me-2"></i>
+      <div>{{ successMessage }}</div>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger d-flex align-items-center mb-3 animate-fade-in" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <div>{{ errorMessage }}</div>
+    </div>
+
+    <div class="text-center mb-4">
+      <h2 class="text-success fw-bold">Create Account</h2>
+      <p class="text-muted">Join the DoConnect community</p>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Username</label>
+      <input type="text" name="username" class="form-control form-control-lg" 
+             [(ngModel)]="userData.Username" #userRef="ngModel" 
+             required [disabled]="!!successMessage"
+             placeholder="Choose a username">
+      
+      <small *ngIf="userRef.invalid && userRef.touched" class="text-danger mt-1 d-block">
+        Username is required.
+      </small>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold">Password</label>
+      <input type="password" name="password" class="form-control form-control-lg" 
+             [(ngModel)]="userData.Password" #passRef="ngModel" 
+             required minlength="6" [disabled]="!!successMessage"
+             placeholder="Create a password">
+      
+      <div *ngIf="passRef.invalid && passRef.touched" class="text-danger mt-1">
+        <small *ngIf="passRef.errors?.['required']" class="d-block">Password is required.</small>
+        <small *ngIf="passRef.errors?.['minlength']" class="d-block">Min 6 characters required.</small>
+      </div>
+    </div>
+
+    <button class="btn btn-success btn-lg w-100 mb-3" (click)="onRegister()" 
+            [disabled]="userRef.invalid || passRef.invalid || !!successMessage">
+      <span *ngIf="successMessage">
+        <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+        Redirecting...
+      </span>
+      <span *ngIf="!successMessage">
+        Register
+      </span>
+    </button>
+
+    <div class="text-center">
+      <small class="text-muted">
+        Already have an account? 
+        <a routerLink="/login" class="text-success text-decoration-none fw-bold">Login here</a>
+      </small>
+    </div>
+  </div>
+</div>

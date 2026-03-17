@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="DoConnectApp/DoConnectApp.csproj" />
+  <Project Path="DoConnectModel/DoConnectModel.csproj" />
+  <Project Path="DoConnectRepository/DoConnectRepository.csproj" />
+</Solution>

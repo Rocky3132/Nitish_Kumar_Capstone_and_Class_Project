@@ -1,0 +1,38 @@
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h2 class="h3 text-dark">Admin Dashboard</h2>
+    <p class="text-muted">Review and manage community submissions.</p>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card p-4">
+        <div class="card-body text-center">
+          <h5 class="mb-2">Approvals Queue</h5>
+          <p class="small text-muted mb-4">Check pending questions and answers.</p>
+          
+          <button class="btn btn-primary w-100 py-2" routerLink="/approvals">
+            Open Queue
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4 justify-content-center" *ngIf="auth.userRole() === 'Admin'">
+    <div class="col-md-5">
+       <ul class="list-group">
+         <li class="list-group-item small text-muted" *ngFor="let note of ['Check Questions', 'Check Answers']">
+           Task: {{ note }}
+         </li>
+       </ul>
+    </div>
+  </div>
+
+  <div class="row mt-5 justify-content-center">
+    <div class="col-auto text-center">
+      <small class="text-muted d-block mb-1">LOGGED IN AS</small>
+      <div class="h6 m-0 text-dark">{{ auth.userName() }}</div>
+    </div>
+  </div>
+</div>

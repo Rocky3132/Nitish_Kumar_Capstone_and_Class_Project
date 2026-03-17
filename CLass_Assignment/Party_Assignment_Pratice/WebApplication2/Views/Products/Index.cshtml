@@ -1,0 +1,73 @@
+﻿@model IEnumerable<WebApplication2.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h1>Products</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>File</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+
+                <td>@item.categ?.Name</td>
+
+                <td>
+                    @if (!string.IsNullOrEmpty(item.FilePath))
+                    {
+                        if (item.FilePath.EndsWith(".pdf"))
+                        {
+                            <a href="@item.FilePath" target="_blank">View PDF</a>
+                        }
+                        else
+                        {
+                            <img src="@item.FilePath"
+                                 width="60"
+                                 style="cursor:pointer"
+                                 onclick="showImage('@item.FilePath')" />
+                        }
+                    }
+                </td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Minimal Image Modal -->
+<div class="modal fade" id="imageModal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <img id="modalImage" class="img-fluid" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showImage(path) {
+        document.getElementById("modalImage").src = path;
+        new bootstrap.Modal(document.getElementById('imageModal')).show();
+    }
+</script>

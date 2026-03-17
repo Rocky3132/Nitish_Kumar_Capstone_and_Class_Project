@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MyModel/MyModels.csproj" />
+  <Project Path="MyModelTest/MyModelTest.csproj" />
+</Solution>

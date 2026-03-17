@@ -1,0 +1,62 @@
+﻿@model Models.Customer
+
+@{
+    ViewData["Title"] = "Confirm Your Details";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 card shadow-sm p-4 border-success">
+            <h4 class="text-success border-bottom pb-2">
+                <i class="bi bi-person-badge"></i> Your Details
+            </h4>
+
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="vehicleId" value="@(ViewBag.VehicleID ?? 0)" />
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-bold"></label>
+                
+                    <input asp-for="Email" class="form-control bg-light" value="@ViewBag.UserEmail" readonly />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <label asp-for="FirstName" class="form-label fw-bold"></label>
+                        <input asp-for="FirstName" class="form-control" placeholder="First Name" required />
+                        <span asp-validation-for="FirstName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label asp-for="LastName" class="form-label fw-bold"></label>
+                        <input asp-for="LastName" class="form-control" placeholder="Last Name" required />
+                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label fw-bold"></label>
+                    <input asp-for="PhoneNumber" class="form-control" placeholder="e.g. +123456789" required />
+                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                </div>
+
+                <div class="alert alert-warning small">
+                    <i class="bi bi-info-circle"></i> Clicking the button below will officially start your rental duration and timer.
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 py-2 fw-bold">
+                    <i class="bi bi-play-fill"></i> START RENTAL TIMER
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,53 @@
+﻿@model Models.Lease
+
+@{
+    ViewData["Title"] = "Customer Details";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-4 text-primary">Customer Contact Information</h5>
+
+                    <table class="table table-borderless">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="text-muted fw-normal">First Name</th>
+                                <td>@Model.Customer?.FirstName</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="text-muted fw-normal">Last Name</th>
+                                <td>@Model.Customer?.LastName</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="text-muted fw-normal">Phone</th>
+                                <td class="fw-bold">@Model.Customer?.PhoneNumber</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="text-muted fw-normal">Email</th>
+                                <td>@Model.Customer?.Email</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="text-muted fw-normal">Vehicle</th>
+                                <td>@Model.Vehicle?.Brand @Model.Vehicle?.Model</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <div class="d-grid mt-3">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to Lease List
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center mt-3 small text-muted">Lease ID: #@Model.LeaseID</p>
+        </div>
+    </div>
+</div>

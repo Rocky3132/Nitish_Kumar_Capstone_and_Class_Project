@@ -1,0 +1,98 @@
+﻿@model IEnumerable<Models.Lease>
+
+@{
+    ViewData["Title"] = "Lease Management";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-file-earmark-text"></i> Active & Past Leases</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>Customer</th>
+                        <th>Vehicle</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                          
+                            bool isActive = !item.EndDate.HasValue;
+
+                            <tr>
+                                <td>
+                                    <strong>@item.Customer?.FirstName @item.Customer?.LastName</strong><br />
+                                    <small class="text-muted">ID: #@item.CustomerID</small>
+                                </td>
+                                <td>@item.Vehicle?.Brand @item.Vehicle?.Model</td>
+
+                                <td>@item.StartDate?.ToString("g")</td>
+                                <td>@(item.EndDate?.ToString("g") ?? "Still Active")</td>
+
+                                <td>
+                                    @if (item.StartDate.HasValue && item.EndDate.HasValue)
+                                    {
+                                        var span = item.EndDate.Value - item.StartDate.Value;
+                                        <span>@span.TotalHours.ToString("F1") hrs</span>
+                                    }
+                                    else if (item.StartDate.HasValue)
+                                    {
+                                        var activeSpan = DateTime.Now - item.StartDate.Value;
+                                        <span>@activeSpan.TotalHours.ToString("F1") hrs (Live)</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">N/A</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (!isActive)
+                                    {
+                                        <span class="badge bg-secondary">Completed</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success text-white">Active</span>
+                                    }
+                                </td>
+
+                             
+                                <td class="text-center">
+                                    @if (isActive)
+                                    {
+                                        <a asp-action="CustomerDetails" asp-controller="Lease" asp-route-id="@item.LeaseID" class="btn btn-sm btn-primary shadow-sm">
+                                            <i class="bi bi-person-badge"></i> Show Customer Details
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                       
+                                        <span class="text-muted small">---</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">No lease records found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
